@@ -13,7 +13,16 @@ pipeline {
     disableConcurrentBuilds()
   }
   stages {
-    stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } }
+    stage('Init')     
+    { 
+        steps 
+        { 
+            dir('lab4-iac') 
+            { 
+                sh 'terraform init -input=false' 
+            } 
+        } 
+    }
     stage('IaC Scan') 
     { 
         steps 
@@ -36,15 +45,15 @@ pipeline {
         } 
     }
     stage('Approve')  { steps { input message: "Apply this plan (${params.ACTION}) to Azure?" } }
-    stage('Apply')    
+    stage('Apply')    /* apply จาก tf.plan เท่านั้น */ 
     { 
          steps 
          {
             dir('lab4-iac') 
             {
-                sh 'terraform plan -input=false tf.plan'
+                sh 'terraform apply -input=false tf.plan'
             }
-        } /* apply จาก tf.plan เท่านั้น */ 
+        } 
     }
   }
 }
